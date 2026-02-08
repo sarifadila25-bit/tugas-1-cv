@@ -12,7 +12,7 @@
   --g3: rgba(255,255,255,.06);
 
   --max: 1060px;
-  --radius: 0px; /* ujung lancip */
+  --radius: 0px; 
 }
 
 *{box-sizing:border-box}
@@ -30,7 +30,7 @@ body{
 a{color:inherit; text-decoration:none}
 .container{max-width:var(--max); margin:0 auto; padding: 20px 18px 60px;}
 
-/* NAV */
+
 .nav{
   position: sticky;
   top: 14px;
@@ -89,7 +89,6 @@ a{color:inherit; text-decoration:none}
   transform: translateY(-1px);
 }
 
-/* LAYOUT */
 section{padding-top: 24px; margin-top: 18px;}
 .grid{
   display:grid;
@@ -98,7 +97,6 @@ section{padding-top: 24px; margin-top: 18px;}
   margin-top: 16px;
 }
 
-/* CARDS */
 .card{
   background: linear-gradient(180deg, var(--panel), var(--panel2));
   border: 1px solid var(--line);
@@ -128,7 +126,6 @@ section{padding-top: 24px; margin-top: 18px;}
   font-size: 14.5px;
 }
 
-/* INTRO */
 .hero{
   display:grid;
   grid-template-columns: 110px 1fr;
@@ -166,7 +163,6 @@ section{padding-top: 24px; margin-top: 18px;}
   color: rgba(244,244,246,.9);
 }
 
-/* CONTACT */
 .info{display:grid; gap:10px;}
 .info-item{
   display:flex; gap:10px;
@@ -185,7 +181,6 @@ section{padding-top: 24px; margin-top: 18px;}
 .info-item b{display:block; font-size: 12.5px; margin-bottom:2px}
 .info-item span{display:block; color:var(--muted); font-size: 12.5px}
 
-/* PENDIDIKAN SIMPLE */
 .edu{display:grid; gap: 12px;}
 .edu-row{
   display:grid;
@@ -205,7 +200,6 @@ section{padding-top: 24px; margin-top: 18px;}
   color: rgba(244,244,246,.90);
 }
 
-/* SKILL */
 .grid2{display:grid; grid-template-columns: 1fr 1fr; gap: 18px;}
 .skills{display:flex; flex-wrap:wrap; gap:8px;}
 .pill{
@@ -217,7 +211,6 @@ section{padding-top: 24px; margin-top: 18px;}
   color: rgba(244,244,246,.9);
 }
 
-/* HOBI */
 .hobby-grid{
   display:grid;
   grid-template-columns: repeat(5, 1fr);
@@ -252,7 +245,6 @@ section{padding-top: 24px; margin-top: 18px;}
   line-height:1.6;
 }
 
-/* ===== PORTFOLIO (ANTI-ZOOM, COCOK UNTUK FOTO LUKISAN) ===== */
 .portfolio{
   display:grid;
   grid-template-columns: repeat(3, 1fr);
@@ -262,7 +254,7 @@ section{padding-top: 24px; margin-top: 18px;}
 .work{
   border: 1px solid var(--line);
   background: rgba(255,255,255,.04);
-  border-radius: var(--radius); /* sudut lancip kalau radius=0 */
+  border-radius: var(--radius); 
   overflow: hidden;
   display:flex;
   flex-direction: column;
@@ -275,13 +267,12 @@ section{padding-top: 24px; margin-top: 18px;}
   background: rgba(255,255,255,.06);
 }
 
-/* Ini yang bikin gak zoom: contain + tinggi yang nyaman */
 .thumb{
   width: 100%;
-  height: 220px;              /* bisa kamu kecilin: 190-260 */
+  height: 220px;             
   background: rgba(255,255,255,.03);
   border-bottom: 1px solid var(--line);
-  padding: 10px;              /* ada "frame" */
+  padding: 10px;              
   display:flex;
   align-items:center;
   justify-content:center;
@@ -290,13 +281,12 @@ section{padding-top: 24px; margin-top: 18px;}
 .thumb img{
   width: 100%;
   height: 100%;
-  object-fit: contain;        /* PENTING: foto gak kepotong */
+  object-fit: contain;        
   object-position: center;
   display: block;
-  transform: none !important; /* matiin efek zoom lama */
+  transform: none !important;
 }
 
-/* Text */
 .work-text{
   padding: 14px;
 }
@@ -315,7 +305,6 @@ section{padding-top: 24px; margin-top: 18px;}
   color: var(--muted);
 }
 
-/* Button */
 .work-link{
   margin: 0 14px 14px;
   padding: 10px 12px;
@@ -332,12 +321,6 @@ section{padding-top: 24px; margin-top: 18px;}
   background: rgba(255,255,255,.10);
 }
 
-/* Responsif */
-@media (max-width: 920px){
-  .portfolio{ grid-template-columns: 1fr; }
-  .thumb{ height: 240px; }
-}
-
 
 footer{
   margin-top: 26px;
@@ -346,7 +329,6 @@ footer{
   text-align:center;
 }
 
-/* Mobile */
 @media (max-width: 920px){
   .grid{grid-template-columns: 1fr;}
   .grid2{grid-template-columns: 1fr;}
@@ -360,4 +342,82 @@ footer{
 }
 @media (max-width: 520px){
   .hobby-grid{grid-template-columns: repeat(2, 1fr);}
+}
+
+@media (max-width: 920px){
+
+  .grid{
+    grid-template-columns: 1fr;
+  }
+
+  .grid2{
+    grid-template-columns: 1fr;
+  }
+
+  .hero{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .photo{
+    margin: 0 auto;
+  }
+
+  .chips{
+    justify-content: center;
+  }
+
+  .portfolio{
+    grid-template-columns: 1fr;
+  }
+
+  .hobby-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .edu-row{
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .edu-row .yr{
+    text-align: left;
+  }
+
+  .links{
+    justify-content: center;
+  }
+
+  .brand{
+    display: none;
+  }
+
+  .nav{
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 520px){
+
+  .h1{
+    font-size: 26px;
+  }
+
+  .subtitle{
+    font-size: 13.5px;
+  }
+
+  .thumb{
+    height: 200px;
+  }
+
+  .nav{
+    border-radius: 16px;
+    padding: 10px;
+  }
+
+  .links a{
+    font-size: 12px;
+    padding: 8px 10px;
+  }
 }
