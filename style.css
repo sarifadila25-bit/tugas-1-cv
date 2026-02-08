@@ -1,0 +1,363 @@
+:root{
+  --bg:#0c0c0f;
+  --text:#f4f4f6;
+  --muted:#b8b8c2;
+  --panel: rgba(255,255,255,.06);
+  --panel2: rgba(255,255,255,.04);
+  --line: rgba(255,255,255,.12);
+  --shadow: 0 18px 50px rgba(0,0,0,.45);
+
+  --g1: rgba(255,255,255,.10);
+  --g2: rgba(255,255,255,.08);
+  --g3: rgba(255,255,255,.06);
+
+  --max: 1060px;
+  --radius: 0px; /* ujung lancip */
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 520px at 18% 12%, var(--g1), transparent 60%),
+    radial-gradient(880px 520px at 82% 18%, var(--g2), transparent 60%),
+    radial-gradient(920px 620px at 50% 95%, var(--g3), transparent 65%),
+    var(--bg);
+}
+a{color:inherit; text-decoration:none}
+.container{max-width:var(--max); margin:0 auto; padding: 20px 18px 60px;}
+
+/* NAV */
+.nav{
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+}
+.nav-photo{
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;   
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+}
+
+.brand{
+  display:flex; align-items:center; gap:10px;
+  padding: 6px 10px;
+  min-width: 220px;
+}
+.logo{
+  width:38px; height:38px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.35));
+  display:grid; place-items:center;
+  font-weight: 900;
+  color:#0c0c0f;
+  border: 1px solid var(--line);
+  user-select:none;
+}
+.brand b{font-size:14px; letter-spacing:.2px}
+.brand span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+.links{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+.links a{
+  font-size: 12.5px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: .15s ease;
+  white-space:nowrap;
+  color: rgba(244,244,246,.92);
+}
+.links a:hover{
+  background: rgba(255,255,255,.06);
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+
+/* LAYOUT */
+section{padding-top: 24px; margin-top: 18px;}
+.grid{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+/* CARDS */
+.card{
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.pad{padding: 18px;}
+
+.title{
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin:0 0 12px;
+}
+.h1{
+  font-size: 34px;
+  line-height:1.1;
+  margin: 0 0 10px;
+  letter-spacing:.2px;
+}
+.subtitle{
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height:1.6;
+  font-size: 14.5px;
+}
+
+/* INTRO */
+.hero{
+  display:grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items:center;
+}
+.photo{
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  overflow: hidden;
+  background: rgba(255,255,255,.06);
+  display: grid;
+  place-items: center;
+}
+
+.same-crop{
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transform: scale(2.9); 
+}
+
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top: 10px;}
+.chip{
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: rgba(244,244,246,.9);
+}
+
+/* CONTACT */
+.info{display:grid; gap:10px;}
+.info-item{
+  display:flex; gap:10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.04);
+}
+.dot{
+  width:10px; height:10px; border-radius:999px;
+  background: rgba(255,255,255,.9);
+  margin-top: 4px;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.10);
+  flex: 0 0 auto;
+}
+.info-item b{display:block; font-size: 12.5px; margin-bottom:2px}
+.info-item span{display:block; color:var(--muted); font-size: 12.5px}
+
+/* PENDIDIKAN SIMPLE */
+.edu{display:grid; gap: 12px;}
+.edu-row{
+  display:grid;
+  grid-template-columns: 160px 1fr 120px;
+  gap: 12px;
+  align-items:center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.04);
+}
+.edu-row .lvl{font-weight:800}
+.edu-row .sch{color: var(--muted)}
+.edu-row .yr{
+  text-align:right;
+  font-weight:700;
+  color: rgba(244,244,246,.90);
+}
+
+/* SKILL */
+.grid2{display:grid; grid-template-columns: 1fr 1fr; gap: 18px;}
+.skills{display:flex; flex-wrap:wrap; gap:8px;}
+.pill{
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: rgba(244,244,246,.9);
+}
+
+/* HOBI */
+.hobby-grid{
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.hobby{
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  border-radius: var(--radius);
+  overflow:hidden;
+  text-align:center;
+}
+.hobby .pic{
+  height: 86px;
+  display:grid;
+  place-items:center;
+  background: rgba(255,255,255,.06);
+  border-bottom: 1px solid var(--line);
+}
+.hobby .pic img{width:100%; height:100%; object-fit:cover; display:block}
+.hobby p{
+  margin:0;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(244,244,246,.9);
+}
+.hint{
+  margin:12px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height:1.6;
+}
+
+/* ===== PORTFOLIO (ANTI-ZOOM, COCOK UNTUK FOTO LUKISAN) ===== */
+.portfolio{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.work{
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  border-radius: var(--radius); /* sudut lancip kalau radius=0 */
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+  transition: 0.25s ease;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.work:hover{
+  transform: translateY(-4px);
+  background: rgba(255,255,255,.06);
+}
+
+/* Ini yang bikin gak zoom: contain + tinggi yang nyaman */
+.thumb{
+  width: 100%;
+  height: 220px;              /* bisa kamu kecilin: 190-260 */
+  background: rgba(255,255,255,.03);
+  border-bottom: 1px solid var(--line);
+  padding: 10px;              /* ada "frame" */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;        /* PENTING: foto gak kepotong */
+  object-position: center;
+  display: block;
+  transform: none !important; /* matiin efek zoom lama */
+}
+
+/* Text */
+.work-text{
+  padding: 14px;
+}
+
+.work-text b{
+  display:block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: rgba(244,244,246,.95);
+}
+
+.work-text p{
+  margin:0;
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Button */
+.work-link{
+  margin: 0 14px 14px;
+  padding: 10px 12px;
+  text-align:center;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: var(--radius);
+  transition: 0.2s ease;
+}
+
+.work-link:hover{
+  background: rgba(255,255,255,.10);
+}
+
+/* Responsif */
+@media (max-width: 920px){
+  .portfolio{ grid-template-columns: 1fr; }
+  .thumb{ height: 240px; }
+}
+
+
+footer{
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align:center;
+}
+
+/* Mobile */
+@media (max-width: 920px){
+  .grid{grid-template-columns: 1fr;}
+  .grid2{grid-template-columns: 1fr;}
+  .portfolio{grid-template-columns: 1fr;}
+  .hobby-grid{grid-template-columns: repeat(3, 1fr);}
+  .nav{border-radius: 18px;}
+  .links{justify-content:flex-start}
+  .brand{display:none;}
+  .edu-row{grid-template-columns: 1fr; gap:6px;}
+  .edu-row .yr{text-align:left;}
+}
+@media (max-width: 520px){
+  .hobby-grid{grid-template-columns: repeat(2, 1fr);}
+}
